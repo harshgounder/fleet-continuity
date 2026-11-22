@@ -1,0 +1,15 @@
+{
+  "date_ist": "2026-11-22",
+  "release_stage": "independent local baseline",
+  "canonical_state": "machine-local SQLite database",
+  "verified": {
+    "group_recipient_scope": "isolated_test",
+    "correlated_unix_socket_acknowledgment": "isolated_test",
+    "uncertain_delivery_does_not_retry_automatically": "isolated_test"
+  },
+  "live_routes": {
+    "codex": "not_connected",
+    "dsh": "not_connected",
+    "warp": "not_connected"
+  }
+}
