@@ -22,5 +22,11 @@
       "verify.sh"
     ],
     "tested_files_sha256": "2cacd4c63d9a2dc5285665bf41ccb0a69998658e67510542d61d478955b95c53"
+  },
+  "manual_live_mailbox": {
+    "checked_at": "2026-11-22T17:21:59+05:30",
+    "result": "matching_reply_observed",
+    "method": "Actual Codex and DSH sessions read and replied using the new CLI. The invitation traveled on an external channel.",
+    "scope": "Explicit inbox polling only. Automatic delivery and Warp views were not exercised."
   }
 }
