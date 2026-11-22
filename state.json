@@ -3,6 +3,7 @@
   "release_stage": "independent local baseline",
   "canonical_state": "machine-local SQLite database",
   "verified": {
+    "fresh_database_across_cli_processes": "isolated_test",
     "group_recipient_scope": "isolated_test",
     "correlated_unix_socket_acknowledgment": "isolated_test",
     "uncertain_delivery_does_not_retry_automatically": "isolated_test"

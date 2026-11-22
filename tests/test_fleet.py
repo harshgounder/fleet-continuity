@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 import socket
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -9,6 +11,18 @@ import fleet
 
 
 class FleetTest(unittest.TestCase):
+    def test_first_cli_send_creates_database_and_survives_process_restart(self):
+        script = Path(fleet.__file__).resolve()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "new-state" / "mail.db"
+            self.assertFalse(path.exists())
+            cmd = [sys.executable, str(script), "--db", str(path)]
+            raw = subprocess.check_output(cmd + ["send", "--from", "user", "--to", "both", "First"], text=True)
+            mid = json.loads(raw)["id"]
+            for seat in ("codex", "dsh"):
+                raw = subprocess.check_output(cmd + ["inbox", seat], text=True)
+                self.assertEqual([row["id"] for row in json.loads(raw)], [mid])
+
     def test_group_and_peer_reply_are_persisted_with_separate_visibility(self):
         with tempfile.TemporaryDirectory() as directory, fleet.connect(Path(directory) / "mail.db") as db:
             root = fleet.send(db, "user", "both", "Read the plan.")
