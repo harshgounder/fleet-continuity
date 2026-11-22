@@ -6,4 +6,4 @@ A collection of per-seat queue files would keep file formats simple but makes gr
 
 The tests create the database from a new path using the actual CLI, reopen it in separate processes, and compare valid and mismatched acknowledgment behavior. The same-user socket exchange verifies local transport. Application adapters require their own end-to-end checks.
 
-Revisit the local database choice if independent OS users or machines need shared state. Revisit receipt semantics only with evidence that a provider adapter exposes a stronger stable delivery signal.
+Reopen the database decision when a real deployment requires two OS users or hosts to write to the same mailbox. Replace the socket receipt only after an adapter test shows that a matching acknowledgment survives a process restart and a mismatched message ID is rejected.

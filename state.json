@@ -12,5 +12,15 @@
     "codex": "not_connected",
     "dsh": "not_connected",
     "warp": "not_connected"
+  },
+  "verification": {
+    "command": "./verify.sh",
+    "checked_at": "2026-11-22T17:21:13+05:30",
+    "files": [
+      "fleet.py",
+      "tests/test_fleet.py",
+      "verify.sh"
+    ],
+    "tested_files_sha256": "2cacd4c63d9a2dc5285665bf41ccb0a69998658e67510542d61d478955b95c53"
   }
 }
